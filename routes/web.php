@@ -12,16 +12,12 @@ Route::get('/', function () {
 Route::get('/journey', [JourneyController::class, 'index'])->name('journey');
 
 Route::middleware('auth')->group(function () {
+    Route::redirect('dashboard', '/journey')->name('dashboard');
+
     Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/favorites', [FavoriteController::class, 'store'])->name('favorites.store');
     Route::patch('/favorites/{favorite}', [FavoriteController::class, 'update'])->name('favorites.update');
     Route::delete('/favorites/{favorite}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
-});
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
