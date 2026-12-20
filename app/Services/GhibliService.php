@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 
 class GhibliService
 {
-    private const BASE_URL = 'https://ghibliapi.vercel.app';
+    private const BASE_URL = 'https://ghibliapi.vercel.app-broken';
     private const TTL_HOURS = 24;
 
     public function get(string $resource): array
