@@ -144,6 +144,6 @@ tests/Feature/                        Pest tests
 
 ## Developers
 
-# Rose Lindy Cabilan,
-# Santhia Faye Perlado,
-# Honey Jane Panogaling
+Rose Lindy Cabilan,
+Santhia Faye Perlado,
+Honey Jane Panogaling
