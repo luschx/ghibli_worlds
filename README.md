@@ -111,10 +111,6 @@ GitHub Actions runs the tests and linters on every push (`.github/workflows`).
 
 The journey page therefore still loads when every external API is down (covered by a test).
 
-### Preparing the offline demo
-
-Open the journey once while online so films, extras and characters are cached in the database, then test with Wi-Fi off. Ghibli data has a bundled seed fallback; AniList and Wikidata data only exists once cached, so warm it first.
-
 ## Sessions, cookies and requests
 
 - Laravel stores the session in the `sessions` table (`SESSION_DRIVER=database`). The browser keeps only an encrypted session cookie (`laravel_session`) containing an id, never the user data.
