@@ -27,7 +27,7 @@ composer install
 npm ci
 
 # 3. Environment
-cp .env.example .env        # Windows PowerShell: copy .env.example .env
+cp .env.example .env        
 php artisan key:generate
 ```
 
