@@ -36,7 +36,9 @@
         }
     ],
     "env": {
-        "APP_NAME": "Laravel Vercel",
+        "APP_NAME": "Ghibli Worlds",
+        "APP_ENV": "production",
+        "APP_KEY": "base64:mD6xsFcFHzcOkQlp6mfeXq0piVyRlGqbThqNyVssems=",
         "APP_DEBUG": "false",
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
@@ -47,6 +49,8 @@
         "CACHE_STORE": "array",
         "LOG_CHANNEL": "stderr",
         "SESSION_DRIVER": "cookie",
+        "QUEUE_CONNECTION": "sync",
+        "DB_CONNECTION": "pgsql",
         "VIEW_COMPILED_PATH": "/tmp"
     }
 }
