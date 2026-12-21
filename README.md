@@ -140,3 +140,10 @@ tests/Feature/                        Pest tests
 - Base: Laravel React starter kit (auth and settings scaffolding), shadcn/ui components.
 - AI assistance: Claude (Anthropic) was used for code generation, debugging and review.
 - Studio Ghibli names and imagery belong to their respective owners.
+
+
+## Developers
+
+Rose Lindy Cabilan
+Santhia Faye Perlado
+Honey Jane Panogaling
