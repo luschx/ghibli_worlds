@@ -139,4 +139,4 @@ tests/Feature/                        Pest tests
 - Data: [Studio Ghibli API](https://ghibliapi.vercel.app), [Wikidata](https://www.wikidata.org), [AniList](https://anilist.co).
 - Base: Laravel React starter kit (auth and settings scaffolding), shadcn/ui components.
 - AI assistance: Claude (Anthropic) was used for code generation, debugging and review.
-- Studio Ghibli names and imagery belong to their respective owners; this is a non-commercial student project.
+- Studio Ghibli names and imagery belong to their respective owners.
