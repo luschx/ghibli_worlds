@@ -39,7 +39,7 @@ Create an empty PostgreSQL database (default name `ghibli_worlds`):
 psql -U postgres -c "CREATE DATABASE ghibli_worlds;"
 ```
 
-Then open `.env` and set your credentials:
+Then open `.env` and set credentials:
 
 ```env
 DB_CONNECTION=pgsql
@@ -50,13 +50,11 @@ DB_USERNAME=postgres
 DB_PASSWORD=your_password_here
 ```
 
-> Never commit `.env`; it contains your database password.
-
 ### 5. Migrate (and optionally seed)
 
 ```bash
 php artisan migrate
-php artisan db:seed         # optional: creates test@example.com (password: "password")
+php artisan db:seed         
 ```
 
 The `sessions` and `cache` tables are created by the migrations, because `.env.example` uses `SESSION_DRIVER=database` and `CACHE_STORE=database`.
@@ -77,10 +75,10 @@ Open http://127.0.0.1:8000. You can browse the journey without an account; regis
 ## Tests and code style
 
 ```bash
-php artisan test            # Pest; uses in-memory SQLite, external APIs are faked
-npm run build               # production build
-./vendor/bin/pint           # PHP formatting
-npm run lint                # ESLint
+php artisan test            
+npm run build               
+./vendor/bin/pint           
+npm run lint                
 ```
 
 GitHub Actions runs the tests and linters on every push (`.github/workflows`).
