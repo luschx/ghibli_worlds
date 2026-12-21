@@ -1,46 +1,42 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
-export type Appearance = 'light' | 'dark' | 'system';
+export type Appearance = 'light' | 'dark';
 
-const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+// New key on purpose: older saved values (like "light" or "system" from the previous toggle) are ignored.
+const STORAGE_KEY = 'ghibli-theme';
 
-const applyTheme = (appearance: Appearance) => {
-    const isDark = appearance === 'dark' || (appearance === 'system' && prefersDark());
+// Dark is the default. Light is used only when it was explicitly chosen.
+const readSaved = (): Appearance => {
+    if (typeof window === 'undefined') return 'dark';
 
-    document.documentElement.classList.toggle('dark', isDark);
+    try {
+        return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    } catch {
+        return 'dark';
+    }
 };
 
-const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-const handleSystemThemeChange = () => {
-    const currentAppearance = localStorage.getItem('appearance') as Appearance;
-    applyTheme(currentAppearance || 'system');
+const applyTheme = (appearance: Appearance) => {
+    document.documentElement.classList.toggle('dark', appearance === 'dark');
+    document.documentElement.style.colorScheme = appearance;
 };
 
 export function initializeTheme() {
-    const savedAppearance = (localStorage.getItem('appearance') as Appearance) || 'system';
-
-    applyTheme(savedAppearance);
-
-    // Add the event listener for system theme changes...
-    mediaQuery.addEventListener('change', handleSystemThemeChange);
+    applyTheme(readSaved());
 }
 
 export function useAppearance() {
-    const [appearance, setAppearance] = useState<Appearance>('system');
+    const [appearance, setAppearance] = useState<Appearance>(readSaved);
 
     const updateAppearance = (mode: Appearance) => {
         setAppearance(mode);
-        localStorage.setItem('appearance', mode);
+        try {
+            localStorage.setItem(STORAGE_KEY, mode);
+        } catch {
+            // storage unavailable: the theme still applies for this visit
+        }
         applyTheme(mode);
     };
-
-    useEffect(() => {
-        const savedAppearance = localStorage.getItem('appearance') as Appearance | null;
-        updateAppearance(savedAppearance || 'system');
-
-        return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
-    }, []);
 
     return { appearance, updateAppearance };
 }

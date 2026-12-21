@@ -156,3 +156,12 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Hide all scrollbars but keep scrolling */
+* {
+    scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}

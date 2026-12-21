@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
 type Props = {
-    type: 'film' | 'person' | 'location';
+    type: 'film' | 'person' | 'location' | 'character';
     id: string;
     title: string;
     imageUrl?: string | null;
@@ -39,18 +39,27 @@ export default function FavoriteButton({ type, id, title, imageUrl, saved }: Pro
             {showPrompt &&
                 createPortal(
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setShowPrompt(false)}>
-                        <div className="w-full max-w-sm rounded-xl bg-slate-900 p-6 text-center text-white" onClick={(e) => e.stopPropagation()}>
+                        <div
+                            className="w-full max-w-sm rounded-xl bg-white p-6 text-center text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white"
+                            onClick={(e) => e.stopPropagation()}
+                        >
                             <h3 className="text-lg font-semibold">Save to your collection</h3>
-                            <p className="mt-2 text-sm text-slate-300">Log in or create an account to save “{title}”.</p>
+                            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Log in or create an account to save “{title}”.</p>
                             <div className="mt-5 flex justify-center gap-3">
-                                <Link href="/login" className="rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold hover:bg-emerald-600">
+                                <Link href="/login" className="rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-600">
                                     Log in
                                 </Link>
-                                <Link href="/register" className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold hover:bg-white/10">
+                                <Link
+                                    href="/register"
+                                    className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100 dark:border-white/30 dark:hover:bg-white/10"
+                                >
                                     Register
                                 </Link>
                             </div>
-                            <button onClick={() => setShowPrompt(false)} className="mt-4 text-xs text-slate-400 hover:text-white">
+                            <button
+                                onClick={() => setShowPrompt(false)}
+                                className="mt-4 text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                            >
                                 Maybe later
                             </button>
                         </div>

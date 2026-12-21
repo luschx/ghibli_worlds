@@ -3,12 +3,14 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -22,6 +24,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'avatar',
     ];
 
     /**
@@ -34,9 +37,22 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    /**
+     * Sent to the frontend with the user (as auth.user.avatar_url).
+     *
+     * @var list<string>
+     */
+    protected $appends = ['avatar_url'];
+
     public function favorites(): HasMany
     {
         return $this->hasMany(Favorite::class);
+    }
+
+    // A relative URL, so it works whatever address the site runs on (APP_URL can't break it)
+    protected function avatarUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->avatar ? '/storage/'.$this->avatar : null);
     }
 
     /**

@@ -7,7 +7,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Favorite extends Model
 {
-    protected $fillable = ['user_id', 'resource_type', 'resource_id', 'title', 'image_url', 'note'];
+    protected $fillable = ['user_id', 'resource_type', 'resource_id', 'title', 'image_url', 'note', 'is_saved', 'is_favorite', 'rating'];
+
+    protected function casts(): array
+    {
+        return [
+            'is_saved' => 'boolean',
+            'is_favorite' => 'boolean',
+            'rating' => 'integer',
+        ];
+    }
 
     public function user(): BelongsTo
     {

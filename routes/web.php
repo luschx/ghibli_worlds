@@ -3,20 +3,21 @@
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\JourneyController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+// The journey is the homepage (the default Laravel welcome page is gone)
+Route::get('/', [JourneyController::class, 'index'])->name('home');
 
-Route::get('/journey', [JourneyController::class, 'index'])->name('journey');
+// Keep old /journey links and route('journey') working
+Route::redirect('/journey', '/')->name('journey');
 
-Route::middleware('auth')->group(function () {
-    Route::redirect('dashboard', '/journey')->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::redirect('dashboard', '/')->name('dashboard');
 
     Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/favorites', [FavoriteController::class, 'store'])->name('favorites.store');
+    Route::post('/favorites/star', [FavoriteController::class, 'star'])->name('favorites.star');
     Route::patch('/favorites/{favorite}', [FavoriteController::class, 'update'])->name('favorites.update');
+    Route::patch('/favorites/{favorite}/rating', [FavoriteController::class, 'rate'])->name('favorites.rate');
     Route::delete('/favorites/{favorite}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
 });
 

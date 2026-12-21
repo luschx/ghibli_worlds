@@ -9,8 +9,14 @@ use Illuminate\Support\Facades\Log;
 
 class GhibliService
 {
-    private const BASE_URL = 'https://ghibliapi.vercel.app-broken';
+    private const BASE_URL = 'https://ghibliapi.vercel.app';
+
+    // The studio's catalogue almost never changes, so a day-old copy is fine
+    // and keeps page loads fast and the API load low.
     private const TTL_HOURS = 24;
+
+    // After a failure, don't retry for a minute, so a dead API doesn't slow down every page
+    private const FAILURE_BACKOFF_SECONDS = 60;
 
     public function get(string $resource): array
     {
@@ -20,21 +26,31 @@ class GhibliService
             return $cached;
         }
 
-        try {
-            $data = Http::timeout(8)->retry(2, 200)
-                ->get(self::BASE_URL . "/{$resource}")
-                ->throw()
-                ->json();
+        // The API failed very recently: go straight to the fallback
+        if (! Cache::has("{$key}.failed")) {
+            try {
+                $data = Http::timeout(8)->retry(2, 200)
+                    ->get(self::BASE_URL . "/{$resource}")
+                    ->throw()
+                    ->json();
 
-            Cache::put($key, $data, now()->addHours(self::TTL_HOURS));
-            Cache::forever("{$key}.stale", $data);
+                if (! is_array($data)) {
+                    throw new \UnexpectedValueException('Unexpected API response');
+                }
 
-            return $data;
-        } catch (\Throwable $e) {
-            Log::warning("Ghibli API failed for {$resource}: " . $e->getMessage());
+                Cache::put($key, $data, now()->addHours(self::TTL_HOURS));
+                Cache::forever("{$key}.stale", $data);
 
-            return Cache::get("{$key}.stale") ?? $this->seed($resource);
+                return $data;
+            } catch (\Throwable $e) {
+                Log::warning("Ghibli API failed for {$resource}: " . $e->getMessage());
+
+                Cache::put("{$key}.failed", true, now()->addSeconds(self::FAILURE_BACKOFF_SECONDS));
+            }
         }
+
+        // Fallback order: last good copy from the API, then the seeded JSON file
+        return Cache::get("{$key}.stale") ?? $this->seed($resource);
     }
 
     public function find(string $resource, string $id): ?array
@@ -46,6 +62,6 @@ class GhibliService
     {
         $path = base_path("database/seeders/data/ghibli/{$resource}.json");
 
-        return File::exists($path) ? json_decode(File::get($path), true) : [];
+        return File::exists($path) ? (json_decode(File::get($path), true) ?? []) : [];
     }
 }
