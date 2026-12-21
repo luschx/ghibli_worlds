@@ -1,6 +1,6 @@
 # Ghibli Worlds
 
-A narrative single-page experience built on the [Studio Ghibli API](https://ghibliapi.vercel.app), enriched with Wikidata/Wikipedia (extra films) and AniList (characters). Visitors scroll through an introduction, the films, and the directors. Registered users can **Save** or **Favorite (★)** films and characters, add notes and ratings, and manage them in **My Collection**.
+A web page experience built on the [Studio Ghibli API](https://ghibliapi.vercel.app), enriched with Wikidata/Wikipedia (extra films) and AniList (characters). Visitors scroll through an introduction, the films, and the directors. Registered users can **Save** or **Favorite (★)** films and characters, add notes and ratings, and manage them in **My Collection**.
 
 **Stack:** Laravel 12 · Inertia 2 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · PostgreSQL · Pest
 
